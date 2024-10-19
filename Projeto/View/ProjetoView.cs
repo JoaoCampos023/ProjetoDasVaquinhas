@@ -92,10 +92,9 @@ namespace Projeto.View
 
         public void RemoverCadastro()
         {
-            Console.WriteLine("Numero do Brinco a remover: ");
-            
-            projetoController.RemoverCadastro(vacaARemover!);
-            Console.WriteLine();
+            //Console.WriteLine("Numero do Brinco a remover: ");
+            //projetoController.RemoverCadastro(vacaARemover!);
+            //Console.WriteLine();
         }
     }
 }
