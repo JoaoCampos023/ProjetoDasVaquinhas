@@ -1,0 +1,5 @@
+C:\Users\joaov\OneDrive\Documentos\Faculdade\Projeto das Vaquinha\ProjetoDasVaquinhas\Projeto\obj\Debug\net8.0\Projeto.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\joaov\OneDrive\Documentos\Faculdade\Projeto das Vaquinha\ProjetoDasVaquinhas\Projeto\obj\Debug\net8.0\Projeto.AssemblyInfoInputs.cache
+C:\Users\joaov\OneDrive\Documentos\Faculdade\Projeto das Vaquinha\ProjetoDasVaquinhas\Projeto\obj\Debug\net8.0\Projeto.AssemblyInfo.cs
+C:\Users\joaov\OneDrive\Documentos\Faculdade\Projeto das Vaquinha\ProjetoDasVaquinhas\Projeto\obj\Debug\net8.0\Projeto.csproj.CoreCompileInputs.cache
+C:\Users\joaov\OneDrive\Documentos\Faculdade\Projeto das Vaquinha\ProjetoDasVaquinhas\Projeto\obj\Debug\net8.0\Projeto.sourcelink.json
