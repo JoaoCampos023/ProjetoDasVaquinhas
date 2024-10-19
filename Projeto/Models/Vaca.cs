@@ -24,6 +24,11 @@ namespace Projeto.Models
             BrincoPai = brincoPai;
             BrincoMae = brincoMae;
             Raca = raca;
+        }
+
+        public override string ToString()
+        {
+            return $"Nome: {Nome},\n Peso: {Peso},\n Brinco: {Brinco},\n Raça: {Raca}";
         }       
     }
 }

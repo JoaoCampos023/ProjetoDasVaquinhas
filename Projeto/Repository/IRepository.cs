@@ -8,7 +8,7 @@ namespace Projeto.Repository
     public interface IRepository<T>
     {
         void Adicionar(T item);
-        void Remover(int brinco);
+        void Remover(string nome);
         //T Buscar(string termo);
         List<T> Listar();        
     }

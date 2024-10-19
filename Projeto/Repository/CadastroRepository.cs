@@ -20,17 +20,17 @@ namespace Projeto.Repository
             cadastros.Add(vaca);
         }
 
-        public void Remover (int brinco)
+        public void Remover (string nome)
         {
-            Vaca vacaARemover = cadastros.FirstOrDefault(c => c.Brinco == brinco);
+            Vaca vacaARemover = cadastros.FirstOrDefault(c => c.Nome == nome);
             if (vacaARemover != null)
             {
                 cadastros.Remove(vacaARemover);
-                Console.WriteLine($"Cadastro {brinco} removido com sucesso.");
+                Console.WriteLine($"Cadastro {nome} removido com sucesso.");
             }
             else
             {
-                Console.WriteLine($"Cadastro {brinco} nao encontrado.");
+                Console.WriteLine($"Cadastro {nome} nao encontrado.");
             }
         }
 

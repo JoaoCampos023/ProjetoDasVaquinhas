@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Projeto.Controller;
+using Projeto.Models;
 
 namespace Projeto.View
 {
@@ -29,8 +30,8 @@ namespace Projeto.View
                 Console.WriteLine("\nSistema de Gerenciamento");
                 Console.WriteLine("1 - Inserir Cadastro");
                 Console.WriteLine("2 - Remover Cadastro");
-                Console.WriteLine("3 - Buscar Cadastro");
-                Console.WriteLine("4 - Listar Cadastros");
+                Console.WriteLine("3 - Listar Cadastros");
+                Console.WriteLine("4 - Relatorio");
                 Console.WriteLine("0 - Sair");
                 Console.WriteLine("Escolha uma opção:");
 
@@ -48,10 +49,7 @@ namespace Projeto.View
                             RemoverCadastro();
                         break;
                         case 3:
-                            
-                        break;
-                        case 4:
-                            
+                            ListarCadastro();
                         break;
                         case 0:
                             return;
@@ -98,7 +96,6 @@ namespace Projeto.View
                 Console.WriteLine("Entrada inválida, por favor insira um número.");
             }
 
-
             Console.WriteLine();
             Console.WriteLine("Brinco da Mae: ");
             int brincoMae;
@@ -115,9 +112,26 @@ namespace Projeto.View
 
         public void RemoverCadastro()
         {
-            //Console.WriteLine("Numero do Brinco a remover: ");
-            //projetoController.RemoverCadastro(vacaARemover!);
-            //Console.WriteLine();
+            Console.WriteLine("Nome da Vaca a remover: ");
+            string? vacaARemover = Console.ReadLine();
+            projetoController.RemoverCadastro(vacaARemover);
+            Console.WriteLine();
+        }
+
+        public void ListarCadastro()
+        {
+            List<Vaca> vacas = projetoController.ListarCadastros();
+            if(vacas.Count > 0)
+            {
+                foreach(var vaca in vacas)
+                {
+                    Console.WriteLine(vaca);
+                }
+            }
+            else
+            {
+                Console.WriteLine("Nenhuma vaca cadastrada.");
+            }
         }
     }
 }

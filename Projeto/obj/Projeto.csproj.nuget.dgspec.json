@@ -1,20 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\Kalil\\Documents\\Estrutura de Dados\\ProjetoDasVaquinhas\\Projeto\\Projeto.csproj": {}
+    "C:\\Users\\joaov\\OneDrive\\Documentos\\Faculdade\\Projeto das Vaquinha\\ProjetoDasVaquinhas\\Projeto\\Projeto.csproj": {}
   },
   "projects": {
-    "C:\\Users\\Kalil\\Documents\\Estrutura de Dados\\ProjetoDasVaquinhas\\Projeto\\Projeto.csproj": {
+    "C:\\Users\\joaov\\OneDrive\\Documentos\\Faculdade\\Projeto das Vaquinha\\ProjetoDasVaquinhas\\Projeto\\Projeto.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Kalil\\Documents\\Estrutura de Dados\\ProjetoDasVaquinhas\\Projeto\\Projeto.csproj",
+        "projectUniqueName": "C:\\Users\\joaov\\OneDrive\\Documentos\\Faculdade\\Projeto das Vaquinha\\ProjetoDasVaquinhas\\Projeto\\Projeto.csproj",
         "projectName": "Projeto",
-        "projectPath": "C:\\Users\\Kalil\\Documents\\Estrutura de Dados\\ProjetoDasVaquinhas\\Projeto\\Projeto.csproj",
-        "packagesPath": "C:\\Users\\Kalil\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Kalil\\Documents\\Estrutura de Dados\\ProjetoDasVaquinhas\\Projeto\\obj\\",
+        "projectPath": "C:\\Users\\joaov\\OneDrive\\Documentos\\Faculdade\\Projeto das Vaquinha\\ProjetoDasVaquinhas\\Projeto\\Projeto.csproj",
+        "packagesPath": "C:\\Users\\joaov\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\joaov\\OneDrive\\Documentos\\Faculdade\\Projeto das Vaquinha\\ProjetoDasVaquinhas\\Projeto\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\Kalil\\AppData\\Roaming\\NuGet\\NuGet.Config"
+          "C:\\Users\\joaov\\AppData\\Roaming\\NuGet\\NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net8.0"
@@ -58,7 +58,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.401/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.203/PortableRuntimeIdentifierGraph.json"
         }
       }
     }

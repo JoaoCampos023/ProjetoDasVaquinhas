@@ -19,15 +19,27 @@ namespace Projeto.Controller
             vacas = new List<Vaca>();
         }
 
-        public void InserirCadastro (string nome, DateTime dataNascimento, double peso, int brinco, int brincoPai, int brincoMae, string raca)
+        public void InserirCadastro (string nome, double peso, int brinco,string raca)
         {
-            //Cadastro novoCadastro = new Cadastro(nome, peso, brinco,raca);
-            //cadastroRepository.Adicionar(novoCadastro);
+            //Vaca novaVaca = new Vaca (nome, peso, brinco, raca);
+            //cadastroRepository.Adicionar(novaVaca);
         }
 
-        public void RemoverCadastro (int brinco)
+        public void RemoverCadastro (string nome)
         {
-            cadastroRepository.Remover(brinco);
+            cadastroRepository.Remover(nome);
+        }
+
+        public List<Vaca> ListarCadastros()
+        {
+            return cadastroRepository.Listar();
+        }
+
+        public Cadastro RegistrarCadastro (Vaca vaca)
+        {
+            Cadastro cadastro = new Cadastro(vaca);
+            cadastro.Add(vaca);
+            return cadastro;
         }
     }
 }
