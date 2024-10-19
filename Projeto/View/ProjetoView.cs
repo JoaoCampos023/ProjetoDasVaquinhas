@@ -72,18 +72,41 @@ namespace Projeto.View
 {
             Console.WriteLine("Nome da Vaca: ");
             string? nome = Console.ReadLine();
+
             Console.WriteLine();
             Console.WriteLine("Brinco: ");
             int brinco;
+            //Tenta converter uma string para int, se for falso retorna mensagem de erro
+            if (int.TryParse(Console.ReadLine(), out brinco) == false)
+            {
+                Console.WriteLine("Entrada inválida, por favor insira um número.");
+            }
+
             Console.WriteLine();
             Console.WriteLine("Peso: ");
             double peso;
+            if (double.TryParse(Console.ReadLine(), out peso) == false)
+            {
+                Console.WriteLine("Entrada inválida, por favor insira um número.");
+            }
+            
             Console.WriteLine();
             Console.WriteLine("Brinco do Pai: ");
             int brincoPai;
+            if (int.TryParse(Console.ReadLine(), out brincoPai) == false)
+            {
+                Console.WriteLine("Entrada inválida, por favor insira um número.");
+            }
+
+
             Console.WriteLine();
             Console.WriteLine("Brinco da Mae: ");
             int brincoMae;
+            if (int.TryParse(Console.ReadLine(), out brincoMae) == false)
+            {
+                Console.WriteLine("Entrada inválida, por favor insira um número.");
+            }
+
             Console.WriteLine();
             Console.WriteLine("Raça: ");
             string? raca = Console.ReadLine();
