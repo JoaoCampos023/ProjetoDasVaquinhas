@@ -6,9 +6,9 @@ bool aux = true;
 
 do
 {
-    Console.WriteLine("**************");
+    Console.WriteLine("************");
     Console.WriteLine("Meu Programa");
-    Console.WriteLine("**************");
+    Console.WriteLine("************");
     Console.WriteLine();
 
     Console.WriteLine("1 - Vaquinhas");
