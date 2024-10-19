@@ -31,7 +31,7 @@ namespace Projeto.View
                 Console.WriteLine("1 - Inserir Cadastro");
                 Console.WriteLine("2 - Remover Cadastro");
                 Console.WriteLine("3 - Listar Cadastros");
-                Console.WriteLine("4 - Relatorio");
+                Console.WriteLine("4 - Registrar Cadastros");
                 Console.WriteLine("0 - Sair");
                 Console.WriteLine("Escolha uma opção:");
 
