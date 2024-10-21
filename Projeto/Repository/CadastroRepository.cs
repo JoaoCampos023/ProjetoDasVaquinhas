@@ -22,7 +22,7 @@ namespace Projeto.Repository
 
         public void Remover (int brinco)
         {
-            Vaca vacaARemover = cadastros.FirstOrDefault(c => c.Brinco == brinco);
+            Vaca ?vacaARemover = cadastros.FirstOrDefault(c => c.Brinco == brinco);
             if (vacaARemover != null)
             {
                 cadastros.Remove(vacaARemover);
