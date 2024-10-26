@@ -1,0 +1,47 @@
+[
+  {
+    "Name": "Brisa",
+    "BirthDate": "2011-05-15T00:00:00",
+    "Weight": 150,
+    "Earring": 101,
+    "FrEarring": "102",
+    "MomEarring": 103,
+    "Breed": "Holandesa"
+  },
+  {
+    "Name": "Estrela",
+    "BirthDate": "2012-03-25T00:00:00",
+    "Weight": 140,
+    "Earring": 201,
+    "FrEarring": "202",
+    "MomEarring": 203,
+    "Breed": "Jersey"
+  },
+  {
+    "Name": "Sombra",
+    "BirthDate": "2010-08-10T00:00:00",
+    "Weight": 130,
+    "Earring": 301,
+    "FrEarring": "Inseminação Artificial",
+    "MomEarring": 303,
+    "Breed": "Angus"
+  },
+  {
+    "Name": "Lua",
+    "BirthDate": "2011-12-05T00:00:00",
+    "Weight": 145,
+    "Earring": 401,
+    "FrEarring": "402",
+    "MomEarring": 403,
+    "Breed": "Gersey"
+  },
+  {
+    "Name": "Nuvem",
+    "BirthDate": "2013-01-30T00:00:00",
+    "Weight": 125,
+    "Earring": 501,
+    "FrEarring": "502",
+    "MomEarring": 503,
+    "Breed": "Simmental"
+  }
+]
