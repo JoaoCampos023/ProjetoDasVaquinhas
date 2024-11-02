@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Project.View;
+using System.Runtime;
 using Project.Repository;
 
 namespace Project.Controller
@@ -11,6 +12,7 @@ namespace Project.Controller
     {
         private CowRepository cowRepository = new();
         private CowValidator cowValidator;
+        public bool AllowDelete { get; set; } // Atributo para controlar a exclusão
 
         public CowController()
         {
@@ -34,44 +36,72 @@ namespace Project.Controller
         }
 
         // Método para visualizar todos os animais
-        public void ViewAnimals()
+        public void ViewAnimals(bool allowDelete)
         {
+            // Pegando a lista de vacas
             var cows = cowRepository.GetAll();
-            if (cows.Count == 0)
-            {
-                Console.WriteLine("Nenhum animal cadastrado.");
-                return;
-            }
+            int currentIndex = 0;
 
-            Console.WriteLine("Animais cadastrados:");
-            Console.WriteLine("=======================================");
-            foreach (var cow in cows)
+            while (true)
             {
-                Console.WriteLine($"Nome: {cow.Name} ");
-                Console.WriteLine($"Brinco: {cow.Earring}");
-                Console.WriteLine($"Peso: {cow.Weight} kg");
-                Console.WriteLine($"Raça: {cow.Breed}"); 
-                Console.WriteLine("---------------------------------------");
-                Console.WriteLine($"Brinco do Pai: {cow.FrEarring}");
-                Console.WriteLine($"Brinco da Mãe: {cow.MomEarring}");
-                Console.WriteLine("=======================================");
+                Console.Clear();
+                // Exibe os dados dos animais
+                CowView.DisplayCows(cows, currentIndex); 
+
+                // Linha para ajudar no debug
+                //Console.WriteLine($"Allow delete: {allowDelete}");
+                Console.WriteLine("Pressione 'Enter' para voltar ao menu.");
+                if (allowDelete)
+                {
+                    Console.WriteLine("Aperte 'Delete' para excluir o animal atual.");
+                }
+                
+                var key = Console.ReadKey(true).Key;
+                // Seta esquerda para Voltar
+                if (key == ConsoleKey.LeftArrow) 
+                {
+                    if (currentIndex > 0)
+                        currentIndex--;
+                }
+                // Seta direita para Voltar
+                else if (key == ConsoleKey.RightArrow) 
+                {
+                    if (currentIndex < cows.Count - 1)
+                        currentIndex++;
+                }
+                // Enter para Voltar ao menu
+                else if (key == ConsoleKey.Enter)
+                {
+                    break;
+                }
+                // Apertar Delete para Excluir
+                else if (allowDelete && key == ConsoleKey.Delete) 
+                {
+                    // Obtém o brinco do animal atualmente selecionado
+                    int earring = cows[currentIndex].Earring;
+
+                    // Exclui o animal
+                    DeleteAnimal(earring); 
+
+                    break;
+                }
             }
-            
         }
 
-        public Cow DeleteAnimal(int earring)
-        {
-            // Busca o animal correspondente na lista através do repositório
-            Cow animalToDelete = cowRepository.GetAll().FirstOrDefault(cow => cow.Earring == earring)!;
 
+        // Supondo que o método DeleteAnimal seja algo assim
+        public void DeleteAnimal(int earring) // Retorna um Cow ou null
+        {
+            Cow? animalToDelete = cowRepository.GetAll().FirstOrDefault(cow => cow.Earring == earring);
             if (animalToDelete != null)
             {
-                // Remove o animal da lista no repositório
-                cowRepository.Remove(animalToDelete); 
-                // Retorna a vaca que foi excluída
-                return animalToDelete; 
+                cowRepository.Remove(animalToDelete);
+                CowView.WriteGreenText($"Nome: {animalToDelete.Name}\nBrinco: {animalToDelete.Earring} \nExcluída com sucesso.");
+                Console.WriteLine("Pressione qualquer tecla para continuar...");
+                Console.ReadKey();
             }
-            return null!; 
+            CowView.WriteRedText("Animal não encontrado!");
         }
+
     }
 }

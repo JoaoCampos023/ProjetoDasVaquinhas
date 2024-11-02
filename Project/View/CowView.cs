@@ -27,7 +27,6 @@ namespace Project.View
         private void Init()
         {
             bool exit = false;
-
             do
             {
                 Console.Clear();
@@ -38,11 +37,12 @@ namespace Project.View
                 Console.WriteLine("+---------------------------------------+");
                 Console.WriteLine("|           Gestão de Animais           |");
                 Console.WriteLine("+---------------------------------------+");
+
                 Console.WriteLine("1. Cadastro de Animal"); //RF001
                 CowView.WriteRedText("2. Atualizar Animal");
                 //Console.WriteLine("2. Atualizar Animal"); // RF002
                 Console.WriteLine("3. Excluir Animal"); // RF003
-                Console.WriteLine("4. Listar Registro de Vacas");
+                Console.WriteLine("4. Listar Plantel");
                 CowView.WriteRedText("5. Registrar Produção de Leite");
                 //Console.WriteLine("5. Registrar Produção de Leite"); // RF004
                 CowView.WriteRedText("6. Visualizar Produção");
@@ -51,6 +51,7 @@ namespace Project.View
                 CowView.WriteRedText("7. Gerar Relatório");
                 // RF007 não implementado
                 Console.WriteLine("0. Sair");
+
                 Console.Write("\nEscolha uma opção: ");
 
                 choice = Console.ReadLine()!;
@@ -65,7 +66,7 @@ namespace Project.View
                     case "3": // Excluir Animal
                         DeleteAnimal();
                         break;
-                    case "4": // Listar Registro de Vacas
+                    case "4": // Listar Plantel
                         ListCowsRecords();
                         break;
                     case "5": // Registrar Produção de Leite
@@ -100,7 +101,7 @@ namespace Project.View
             DateTime birthDate;
             double weight;
             int earring;
-            string frEarring;
+            int frEarring;
             int momEarring;
             string breed;
 
@@ -147,56 +148,39 @@ namespace Project.View
         // Chama o DeleteAnimal no Controller
         void DeleteAnimal()
         {
+            // Pega todas as vacas
+            var animals = cowRepository.GetAll();
+
             Console.Clear();
-            while (true)
+            Console.WriteLine("=== Deletar Animais ===");
+            if (animals.Count == 0){
+                Console.WriteLine("Nenhum animal cadastrado.");
+                Console.WriteLine("Pressione qualquer tecla para continuar...");
+                Console.ReadKey();
+            }else
             {
-                Console.Clear();
-                controller.ViewAnimals();
-                Console.WriteLine();
-                Console.Write("Digite o número do brinco a ser excluído: ");
-                string input = Console.ReadLine()!;
-
-                // Tenta converter a entrada em um inteiro
-                if (int.TryParse(input, out int earring))
-                {
-                    // Chama o método DeleteAnimal no Controller
-                    Cow deletedCow = controller.DeleteAnimal(earring);
-
-                    // Verifica se uma vaca foi excluída
-                    if (deletedCow != null)
-                    {
-                        // Sai do loop se a exclusão for bem-sucedida
-                        CowView.WriteGreenText($"'{deletedCow.Name}' foi excluída com sucesso.");
-                        //Console.WriteLine("Aperte qualquer tecla para continuar...");
-                        //Console.ReadKey();
-                        break; 
-                    }
-                    else
-                    {
-                        Console.WriteLine($"Vaca com brinco {earring} não encontrada.");
-                        Console.WriteLine("Aperte qualquer tecla para continuar...");
-                        Console.ReadKey();
-                    }
-                }
-                else
-                {
-                    Console.WriteLine("Entrada inválida. Por favor, digite um número de brinco válido.");
-                    Console.ReadKey();
-                }
+                 controller.ViewAnimals(true);
             }
-            Console.WriteLine("Aperte qualquer tecla para continuar...");
-            Console.ReadKey();
         }
 
         // Chama o ViewAnimals no Controller
         // 4. Listar Animais
         private void ListCowsRecords()
         {
+            // Pega todas as vacas
+            var animals = cowRepository.GetAll();
+
             Console.Clear();
             Console.WriteLine("=== Listar Animais ===");
-            controller.ViewAnimals();
-            Console.WriteLine("Aperte qualquer tecla para continuar...");
-            Console.ReadKey();
+            if(animals.Count == 0)
+            {
+                Console.WriteLine("Pressione qualquer tecla para continuar...");
+                Console.WriteLine("Nenhum animal cadastrado.");
+                Console.ReadKey();
+            }else
+            {
+                controller.ViewAnimals(false);
+            }
         }
 
         // 5. Registrar Producao de Leite
@@ -250,6 +234,36 @@ namespace Project.View
 
             Console.WriteLine(message);
             Console.ForegroundColor = originalColor;
+        }
+
+        // Método para exibir o número do brinco do pai ou indicar se foi inseminação artificial
+        public static string DisplayFather(int frEarring)
+        {
+            if (frEarring == 0)
+            {
+                return "Inseminação Artificial";
+            }
+            return frEarring.ToString();
+        }
+
+        public static void DisplayCows(List<Cow> cows, int currentIndex)
+        {
+            var cow = cows[currentIndex];
+            Console.Clear();
+
+            Console.WriteLine("Animais cadastrados:");
+            Console.WriteLine("=======================================");
+            Console.WriteLine($"Nome: {cow.Name}");
+            Console.WriteLine($"Brinco: {cow.Earring}");
+            Console.WriteLine($"Peso: {cow.Weight} kg");
+            Console.WriteLine($"Raça: {cow.Breed}");
+            Console.WriteLine("---------------------------------------");
+            Console.WriteLine($"Brinco do Pai: {DisplayFather(cow.FrEarring)}");
+            Console.WriteLine($"Brinco da Mãe: {cow.MomEarring}");
+            Console.WriteLine("=======================================");
+
+            Console.WriteLine($"<< {currentIndex + 1} / {cows.Count} >>");
+            Console.WriteLine("Pressione '<-' para voltar, '->' para avançar");
         }
     }
 }

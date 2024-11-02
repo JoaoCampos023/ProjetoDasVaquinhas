@@ -9,7 +9,7 @@ namespace Project
         public double Weight { get; set; }
         public int Earring { get; set; }
         // Fr = father
-        public string FrEarring { get; set; }
+        public int FrEarring { get; set; }
         // Mom = mãe
         public int MomEarring { get; set; }
         // Breed = raça
@@ -18,7 +18,7 @@ namespace Project
         // Futuramente implementar um objeto para registro de leite
         // E fazer uma lista deste objeto aqui
 
-        public Cow(string name, DateTime birthDate, double weight, int earring, string frEarring, int momEarring, string breed)
+        public Cow(string name, DateTime birthDate, double weight, int earring, int frEarring, int momEarring, string breed)
         {
             Name = name;
             BirthDate = birthDate;

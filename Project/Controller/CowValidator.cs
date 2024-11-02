@@ -52,6 +52,12 @@ namespace Project
                         Console.WriteLine("A data de nascimento não pode ser maior que a data atual. Tente novamente.");
                         continue;
                     }
+                    // Verifica se a data de nascimento é menor que o ano 1900
+                    if (birthDate.Year < 1900)
+                    {
+                        Console.WriteLine("A data de nascimento não pode ser anterior ao ano de 1900. Tente novamente.");
+                        continue;
+                    }
                     return birthDate;
                 }
 
@@ -65,10 +71,20 @@ namespace Project
             while (true)
             {
                 Console.Write("Peso (kg): ");
-                if (double.TryParse(Console.ReadLine(), out double weight) && weight > 0)
-                    return weight;
+                if (double.TryParse(Console.ReadLine(), out double weight))
+                {
+                    if (weight > 0 && weight <= 2000)
+                        return weight;
 
-                Console.WriteLine("Peso deve ser um número positivo. Tente novamente.");
+                    if (weight <= 0)
+                        Console.WriteLine("Peso deve ser um número positivo. Tente novamente.");
+                    else
+                        Console.WriteLine("Peso não pode ultrapassar 2000 kg. Tente novamente.");
+                }
+                else
+                {
+                    Console.WriteLine("Entrada inválida. Insira um número.");
+                }
             }
         }
 
@@ -96,7 +112,7 @@ namespace Project
         }
 
         // Método para validar o número do brinco do pai
-        public string ValidateFatherEarring()
+        public int ValidateFatherEarring()
         {
             while (true)
             {
@@ -111,24 +127,34 @@ namespace Project
 
                 if (input == "0")
                 {
+                    // Caso de inseminação artificial
                     earringList.Add("Inseminação Artificial");
-                    return "Inseminação Artificial";
+                    return 0; // Retorna 0 como indicador de inseminação artificial
                 }
 
-                if (int.TryParse(input, out int fatherEarring) && fatherEarring > 0)
+                if (int.TryParse(input, out int fatherEarring))
                 {
-                    // Verifica se o brinco do pai já está cadastrado
-                    if (IsEarringRegistered(fatherEarring))
+                    if (fatherEarring > 0)
                     {
-                        Console.WriteLine("Brinco do Pai já está cadastrado. Tente novamente.");
-                        continue;
+                        // Verifica se o brinco do pai já está cadastrado
+                        if (IsEarringRegistered(fatherEarring))
+                        {
+                            Console.WriteLine("Brinco do Pai já está cadastrado. Tente novamente.");
+                            continue;
+                        }
+                        // Adiciona o brinco à lista
+                        earringList.Add(fatherEarring.ToString());
+                        return fatherEarring;
                     }
-                    // Adiciona o brinco à lista
-                    earringList.Add(fatherEarring.ToString());
-                    return fatherEarring.ToString();
+                    else
+                    {
+                        Console.WriteLine("Brinco do Pai deve ser um número positivo. Tente novamente.");
+                    }
                 }
-
-                Console.WriteLine("Entrada inválida. Tente novamente.");
+                else
+                {
+                    Console.WriteLine("Entrada inválida. Insira um número.");
+                }
             }
         }
 
@@ -155,7 +181,7 @@ namespace Project
             // Verifica se o earring está cadastrado como brinco ou brinco da mãe
             bool isEarringRegistered = registeredCows.Exists(cow => cow.Earring == earring);
             bool isMomEarringRegistered = registeredCows.Exists(cow => cow.MomEarring == earring);
-            bool isFatherEarringRegistered = registeredCows.Exists(cow => int.TryParse(cow.FrEarring, out int fatherEarring) && fatherEarring == earring);
+            bool isFatherEarringRegistered = registeredCows.Exists(cow => cow.FrEarring == earring);
             bool isInList = earringList.Contains(earring.ToString());
 
             // Retorna verdadeiro se qualquer uma das condições for atendida

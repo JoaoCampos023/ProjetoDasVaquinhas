@@ -19,7 +19,7 @@ public class JsonFileHandler<T>
         }
 
         // Cria o caminho do arquivo JSON na pasta 'Repository'
-        filePath = Path.Combine(repositoryPath, "register.json");
+        filePath = Path.Combine(repositoryPath, "Register.json");
     }
 
     // Método para salvar a lista em um arquivo JSON
