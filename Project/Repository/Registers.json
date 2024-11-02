@@ -1,0 +1,92 @@
+[
+  {
+    "Name": "Brisa",
+    "BirthDate": "2011-05-15T00:00:00",
+    "Weight": 150,
+    "Earring": 2,
+    "FrEarring": "1",
+    "MomEarring": 4,
+    "Breed": "Holandesa"
+  },
+  {
+    "Name": "Estrela",
+    "BirthDate": "2012-03-25T00:00:00",
+    "Weight": 140,
+    "Earring": 3,
+    "FrEarring": "4",
+    "MomEarring": 5,
+    "Breed": "Jersey"
+  },
+  {
+    "Name": "Sombra",
+    "BirthDate": "2010-08-10T00:00:00",
+    "Weight": 130,
+    "Earring": 4,
+    "FrEarring": "3",
+    "MomEarring": 2,
+    "Breed": "Angus"
+  },
+  {
+    "Name": "Lua",
+    "BirthDate": "2011-12-05T00:00:00",
+    "Weight": 145,
+    "Earring": 5,
+    "FrEarring": "6",
+    "MomEarring": 1,
+    "Breed": "Gersey"
+  },
+  {
+    "Name": "Nuvem",
+    "BirthDate": "2013-01-30T00:00:00",
+    "Weight": 125,
+    "Earring": 6,
+    "FrEarring": "5",
+    "MomEarring": 7,
+    "Breed": "Simmental"
+  },
+  {
+    "Name": "Vento",
+    "BirthDate": "2012-06-18T00:00:00",
+    "Weight": 155,
+    "Earring": 7,
+    "FrEarring": "8",
+    "MomEarring": 9,
+    "Breed": "Devon"
+  },
+  {
+    "Name": "Pôr-do-sol",
+    "BirthDate": "2010-11-22T00:00:00",
+    "Weight": 160,
+    "Earring": 8,
+    "FrEarring": "7",
+    "MomEarring": 10,
+    "Breed": "Pardo Suíço"
+  },
+  {
+    "Name": "Flor",
+    "BirthDate": "2011-09-09T00:00:00",
+    "Weight": 135,
+    "Earring": 9,
+    "FrEarring": "10",
+    "MomEarring": 3,
+    "Breed": "Charolês"
+  },
+  {
+    "Name": "Raios",
+    "BirthDate": "2012-04-14T00:00:00",
+    "Weight": 165,
+    "Earring": 10,
+    "FrEarring": "9",
+    "MomEarring": 8,
+    "Breed": "Hereford"
+  },
+  {
+    "Name": "Sorriso",
+    "BirthDate": "2013-02-20T00:00:00",
+    "Weight": 120,
+    "Earring": 11,
+    "FrEarring": "12",
+    "MomEarring": 4,
+    "Breed": "Shorthorn"
+  }
+]
