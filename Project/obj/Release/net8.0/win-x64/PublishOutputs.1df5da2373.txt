@@ -1,0 +1,2 @@
+C:\Users\jo\Documents\Projeto das Vaquinhas\Project\bin\Release\net8.0\win-x64\publish\Project.pdb
+C:\Users\jo\Documents\Projeto das Vaquinhas\Project\bin\Release\net8.0\win-x64\publish\Project.exe

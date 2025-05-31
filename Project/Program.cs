@@ -1,3 +1,23 @@
-﻿using Project.View;
+﻿using GerenciamentoGado.Repositories;
+using GerenciamentoGado.Services;
+using GerenciamentoGado.Validators;
+using GerenciamentoGado.Views;
 
-CowView view = new();
+class Program
+{
+    static void Main()
+    {
+        // Configurar repositórios
+        var animalRepository = new AnimalRepository();
+        var producaoRepository = new ProducaoLeiteRepository();
+        var validator = new AnimalValidator();
+
+        // Configurar serviços
+        var animalService = new AnimalService(animalRepository, validator);
+        var producaoService = new ProducaoLeiteService(producaoRepository, animalRepository);
+
+        // Iniciar menu principal
+        var menu = new MenuPrincipal(animalService, producaoService);
+        menu.ExibirMenu();
+    }
+}
