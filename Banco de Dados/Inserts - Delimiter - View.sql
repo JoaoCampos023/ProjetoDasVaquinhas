@@ -1,18 +1,11 @@
 USE gerenciamento_gado;
 
--- Inserir raças básicas
-INSERT INTO racas (nome_raca, descricao) VALUES
-('Holandesa', 'Raça leiteira de alta produção'),
-('Jersey', 'Raça leiteira com alto teor de gordura'),
-('Gir', 'Raça adaptada a climas tropicais'),
-('Girolando', 'Mestiço de Gir com Holandês');
-
 -- Inserir animais exemplo
-INSERT INTO animais (brinco, nome, data_nascimento, sexo, id_raca, brinco_mae, brinco_pai) VALUES
-(1001, 'Mimosa', '2018-05-15', 'F', 1, NULL, NULL),
-(1002, 'Flor', '2019-03-20', 'F', 2, 1001, NULL),
-(1003, 'Estrela', '2020-07-10', 'F', 3, 1001, NULL),
-(2001, 'Touro1', '2017-01-10', 'M', 1, NULL, NULL);
+INSERT INTO animais (brinco, nome, data_nascimento, sexo, raca, brinco_mae, brinco_pai) VALUES
+(1001, 'Mimosa', '2018-05-15', 'F', 'Holandesa', NULL, NULL),
+(1002, 'Flor', '2019-03-20', 'F', 'Jersey', 1001, NULL),
+(1003, 'Estrela', '2020-07-10', 'F', 'Gir', 1001, NULL),
+(2001, 'Touro1', '2017-01-10', 'M', 'Holandesa', NULL, NULL);
 
 -- Inserir produção de leite exemplo
 INSERT INTO producao_leite (brinco_animal, data_producao, quantidade_manha, quantidade_tarde, observacoes) VALUES
@@ -54,15 +47,27 @@ CREATE PROCEDURE ObterProducaoPeriodo(
 )
 BEGIN
     IF p_brinco IS NULL THEN
-        SELECT a.brinco, a.nome, p.data_producao, p.quantidade_manha, 
-               p.quantidade_tarde, p.total_dia, p.observacoes
+        SELECT 
+            a.brinco, 
+            a.nome, 
+            p.data_producao, 
+            p.quantidade_manha, 
+            p.quantidade_tarde, 
+            (p.quantidade_manha + p.quantidade_tarde) AS total_dia, 
+            p.observacoes
         FROM producao_leite p
         JOIN animais a ON p.brinco_animal = a.brinco
         WHERE p.data_producao BETWEEN p_inicio AND p_fim
         ORDER BY p.data_producao;
     ELSE
-        SELECT a.brinco, a.nome, p.data_producao, p.quantidade_manha, 
-               p.quantidade_tarde, p.total_dia, p.observacoes
+        SELECT 
+            a.brinco, 
+            a.nome, 
+            p.data_producao, 
+            p.quantidade_manha, 
+            p.quantidade_tarde, 
+            (p.quantidade_manha + p.quantidade_tarde) AS total_dia, 
+            p.observacoes
         FROM producao_leite p
         JOIN animais a ON p.brinco_animal = a.brinco
         WHERE a.brinco = p_brinco AND p.data_producao BETWEEN p_inicio AND p_fim
@@ -78,21 +83,10 @@ SELECT
     COUNT(DISTINCT p.brinco_animal) AS animais_ordenhados,
     SUM(p.quantidade_manha) AS total_manha,
     SUM(p.quantidade_tarde) AS total_tarde,
-    SUM(p.total_dia) AS total_dia
+    (SUM(p.quantidade_manha) + SUM(p.quantidade_tarde)) AS total_dia
 FROM producao_leite p
 GROUP BY p.data_producao
 ORDER BY p.data_producao DESC;
 
--- View para histórico completo do animal
-CREATE VIEW view_historico_animal AS
-SELECT 
-    a.brinco,
-    a.nome,
-    r.nome_raca,
-    a.data_nascimento,
-    TIMESTAMPDIFF(YEAR, a.data_nascimento, CURDATE()) AS idade,
-    (SELECT COUNT(*) FROM producao_leite WHERE brinco_animal = a.brinco) AS total_ordenhas,
-    (SELECT SUM(total_dia) FROM producao_leite WHERE brinco_animal = a.brinco) AS total_leite_produzido,
-    (SELECT MAX(data_evento) FROM historico_saude WHERE brinco_animal = a.brinco) AS ultimo_evento_saude
-FROM animais a
-JOIN racas r ON a.id_raca = r.id_raca;
+SELECT * FROM animais;
+SELECT * FROM producao_leite;
