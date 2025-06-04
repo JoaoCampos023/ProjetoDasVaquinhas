@@ -89,9 +89,14 @@ namespace GerenciamentoGado.Views
 
                 Console.Write("Sexo (M/F): ");
                 string sexo = Console.ReadLine().ToUpper();
+                if (sexo != "M" && sexo != "F") // Validação imediata no input
+                    throw new ArgumentException("Sexo deve ser 'M' (Macho) ou 'F' (Fêmea).");
 
                 Console.Write("Raça: ");
                 string raca = Console.ReadLine();
+
+                Console.Write("Peso (kg): ");
+                double peso = double.Parse(Console.ReadLine());
 
                 Console.Write("Brinco da Mãe (0 se não conhecido): ");
                 int brincoMae = int.Parse(Console.ReadLine());
@@ -99,14 +104,22 @@ namespace GerenciamentoGado.Views
                 Console.Write("Brinco do Pai (0 se não conhecido): ");
                 int brincoPai = int.Parse(Console.ReadLine());
 
-                var animal = new Animal(brinco, nome, dataNasc, sexo, raca, brincoMae, brincoPai);
+                var animal = new Animal(brinco, nome, dataNasc, sexo, raca, brincoMae, brincoPai, peso);
                 _animalService.CadastrarAnimal(animal);
 
                 Console.WriteLine("\nAnimal cadastrado com sucesso!");
             }
-            catch (Exception ex)
+            catch (ArgumentException ex)
             {
                 Console.WriteLine($"\nErro: {ex.Message}");
+            }
+            catch (FormatException)
+            {
+                Console.WriteLine("\nErro: Formato inválido (ex: data deve ser dd/MM/yyyy, peso deve ser número).");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"\nErro inesperado: {ex.Message}");
             }
         }
 
@@ -128,6 +141,7 @@ namespace GerenciamentoGado.Views
                 Console.WriteLine($"Nascimento: {animal.DataNascimento:dd/MM/yyyy}");
                 Console.WriteLine($"Sexo: {animal.Sexo}");
                 Console.WriteLine($"Raça: {animal.Raca}");
+                Console.WriteLine($"Peso: {animal.Peso} kg");
                 Console.WriteLine($"Mãe: {animal.BrincoMae}");
                 Console.WriteLine($"Pai: {animal.BrincoPai}");
                 Console.WriteLine("---------------------");
@@ -171,6 +185,11 @@ namespace GerenciamentoGado.Views
                 string raca = Console.ReadLine();
                 if (!string.IsNullOrWhiteSpace(raca))
                     animal.Raca = raca;
+
+                Console.Write($"Peso ({animal.Peso} kg): ");
+                string pesoStr = Console.ReadLine();
+                if (!string.IsNullOrWhiteSpace(pesoStr))
+                    animal.Peso = double.Parse(pesoStr);
 
                 Console.Write($"Brinco Mãe ({animal.BrincoMae}): ");
                 string brincoMaeStr = Console.ReadLine();

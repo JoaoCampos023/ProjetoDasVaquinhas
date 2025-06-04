@@ -21,12 +21,18 @@ namespace GerenciamentoGado.Services
         public void RegistrarProducao(ProducaoLeite producao)
         {
             if (producao.QuantidadeManha < 0 || producao.QuantidadeTarde < 0)
-                throw new ArgumentException("Quantidades não podem ser negativas");
+            throw new ArgumentException("Quantidades não podem ser negativas");
 
-            if (_animalRepository.ObterPorBrinco(producao.BrincoAnimal) == null)
-                throw new ArgumentException("Animal não encontrado");
+            var animal = _animalRepository.ObterPorBrinco(producao.BrincoAnimal);
+    
+            if (animal == null)
+            throw new ArgumentException("Animal não encontrado");
 
-            _producaoRepository.Adicionar(producao);
+            // Valida se o animal é uma vaca (sexo "F")
+            if (animal.Sexo != "F")
+            throw new ArgumentException("Produção de leite permitida apenas para fêmeas (vacas)");
+
+        _producaoRepository.Adicionar(producao);
         }
 
         public List<ProducaoLeite> ObterProducoesPorAnimal(int brincoAnimal)

@@ -24,6 +24,7 @@ namespace GerenciamentoGado.Repositories
                 animalExistente.Raca = animal.Raca;
                 animalExistente.BrincoMae = animal.BrincoMae;
                 animalExistente.BrincoPai = animal.BrincoPai;
+                animalExistente.Peso = animal.Peso;
             }
         }
 

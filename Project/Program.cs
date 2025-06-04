@@ -7,10 +7,10 @@ class Program
 {
     static void Main()
     {
-        // Configurar repositórios
+        // Configurar repositórios (em memória)
         var animalRepository = new AnimalRepository();
         var producaoRepository = new ProducaoLeiteRepository();
-        var validator = new AnimalValidator();
+        var validator = new AnimalValidator(animalRepository);
 
         // Configurar serviços
         var animalService = new AnimalService(animalRepository, validator);
